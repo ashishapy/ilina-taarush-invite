@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Ilina & Taarush Christmas</title>
-<meta name="claude:search" content="A Christmas-themed joint birthday invitation for Ilina, turning 12, and Taarush, turning 2. Photo ornaments of the two kids hang from a string of lights in a navy night sky with falling snow, above a snowy hill with a crayon car carrying a Christmas tree and a dinosaur in a Santa hat. Short handwritten party details sit on the snow with buttons to RSVP on WhatsApp or by text message and get directions.">
+<meta name="claude:search" content="A Christmas-themed joint birthday invitation for Ilina, turning 12, and Taarush, turning 2. Photo ornaments of the two kids hang from a string of lights in a navy night sky with falling snow, above a snowy hill with a crayon car carrying a Christmas tree and a dinosaur in a Santa hat. Short handwritten party details with a countdown to the RSVP date sit on the snow with buttons to RSVP on WhatsApp or by text message and get directions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
@@ -51,6 +51,7 @@ h1{position:relative;margin:22px auto 6px;font:700 clamp(38px,7vw,54px)/1.05 "Ca
 .when{font-size:clamp(32px,6vw,40px);font-weight:700;color:var(--red)}
 .where{font-size:30px}
 .rsvp{font-size:24px;color:#4a557f;margin-top:6px !important}
+.left{color:var(--red);font-weight:700;white-space:nowrap}
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 22px;margin-top:22px}
 .tag{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:6px 24px 6px 34px;font:700 28px/1 "Caveat",cursive;color:#fff;text-decoration:none;white-space:nowrap;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);transition:transform .15s}
 .tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--snow);position:absolute;left:14px;top:50%;margin-top:-4px}
@@ -144,7 +145,7 @@ h1{position:relative;margin:22px auto 6px;font:700 clamp(38px,7vw,54px)/1.05 "Ca
       <span class="sleeps" id="sleeps">Party soon!</span>
       <p class="when">Christmas Day, 6 to 10 pm</p>
       <p class="where">Priya Indian Cuisine, Lowell</p>
-      <p class="rsvp">RSVP by Dec 16 and tell us any food preferences</p>
+      <p class="rsvp">RSVP by Dec 16 <b class="left" id="rsvpLeft"></b><br>and tell us any food preferences</p>
       <div class="tags">
         <a class="tag g" id="rsvp" href="#" target="_blank" rel="noopener">RSVP on WhatsApp</a>
         <a class="tag r" id="sms" href="#">RSVP by text</a>
@@ -191,6 +192,9 @@ h1{position:relative;margin:22px auto 6px;font:700 clamp(38px,7vw,54px)/1.05 "Ca
   const days = Math.round((Date.UTC(2026, 11, 25) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
   const s = document.getElementById("sleeps");
   s.textContent = days > 1 ? days + " sleeps to go!" : days === 1 ? "1 more sleep!" : days === 0 ? "It's party day!" : "Thank you for coming!";
+  // days left to RSVP (Dec 16), on the guest's own calendar
+  const left = Math.round((Date.UTC(2026, 11, 16) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
+  document.getElementById("rsvpLeft").textContent = left > 1 ? "(" + left + " days left!)" : left === 1 ? "(1 day left!)" : left === 0 ? "(last day!)" : days >= 0 ? "(please reply soon!)" : "";
 }
 </script>
 </body>
